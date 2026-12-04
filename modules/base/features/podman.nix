@@ -8,7 +8,11 @@
   };
 
   dotnix.account.podman.user = { lib, ... }: {
+    # Rootless Podman needs subordinate IDs and a lingering user service,
+    # like rootless Docker; the user manager must outlive the login session.
+    # This does not grant group membership or additional privileges.
     autoSubUidGidRange = lib.mkDefault true;
+    linger = lib.mkDefault true;
   };
 
   dotnix.home.podman = {

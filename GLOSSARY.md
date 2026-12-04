@@ -19,6 +19,12 @@ A human who uses a machine managed by a consumer. The consumer composes the occu
 **Feature**:
 A coherent configuration capability that can be reused across consumers.
 
+**Desktop feature**:
+A feature that requires a graphical session to do anything; it registers with the Desktop import. Contrasts with a cross-cutting feature.
+
+**Cross-cutting feature**:
+A feature that applies across host kinds, headless included; it registers with the home baseline instead of the Desktop import.
+
 **Profile**:
 An optional, purpose-named combination of reusable features for one selection scope. Profiles are domain-oriented convenience bundles, not occupant archetypes.
 

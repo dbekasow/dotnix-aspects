@@ -1,3 +1,6 @@
+# Cross-cutting theming: registers with the home baseline because it also
+# themes headless terminal targets; the graphical contributions (cursor,
+# icons) stay inert without desktop targets. See ADR 0013.
 { inputs, ... }:
 let
   sharedConfig = { lib, pkgs, ... }: {
@@ -43,6 +46,14 @@ in
       nixpkgs.follows = "nixpkgs";
       nur.follows = "nur";
     };
+  };
+
+  # The follow target travels with this module; the desktop tree used to
+  # provide it. Declared identically to the desktop NUR feature, so the
+  # definitions merge for consumers importing both.
+  flake-file.inputs.nur = {
+    url = "github:nix-community/NUR";
+    inputs.nixpkgs.follows = "nixpkgs";
   };
 
   dotnix.host.stylix.nixos = {

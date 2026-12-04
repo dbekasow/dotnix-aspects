@@ -191,6 +191,7 @@ nix eval --json .#nixosConfigurations.myHost --apply '
 nix eval --json .#denful.dotnix --apply '
   dotnix:
   assert dotnix.host ? home-manager && dotnix.home ? aerc;
+  assert dotnix.host ? stylix && dotnix.home ? stylix;
   assert !(dotnix.host ? graphical || dotnix.host ? niri || dotnix.host ? dms || dotnix.host ? yubioath-flutter);
   assert !(dotnix.home ? graphical || dotnix.home ? clipboard || dotnix.home ? gpg-agent-gui || dotnix.home ? rbw-gui);
   assert !(dotnix.host ? yubikey || dotnix.host ? yubikey-pam);
@@ -204,10 +205,11 @@ nix eval --impure --json --expr '
     lock = builtins.fromJSON (builtins.readFile ./flake.lock);
     root = lock.nodes.${lock.root}.inputs;
     library = lock.nodes.${root.dotnix};
-    excludedRepos = [ "niri-flake" "DankMaterialShell" "dank-greeter" "dms-plugin-registry" "noctalia" "noctalia-greeter" "NUR" "stylix" "agenix" "agenix-rekey" ];
+    excludedRepos = [ "niri-flake" "DankMaterialShell" "dank-greeter" "dms-plugin-registry" "noctalia" "noctalia-greeter" "agenix" "agenix-rekey" ];
   in
   assert !library.flake && (library.inputs or {}) == {};
   assert lock.nodes.${root.home-manager}.locked.repo == "home-manager";
+  assert root ? stylix && root ? nur;
   assert !(builtins.any (node: builtins.elem (node.locked.repo or "") excludedRepos) (builtins.attrValues lock.nodes));
   assert !(root ? devshell || root ? git-hooks || root ? treefmt);
   true
