@@ -11,7 +11,7 @@
       git
       git-alias
       jj
-      hunk
+      tuicr
       bacon
       just
       watchexec

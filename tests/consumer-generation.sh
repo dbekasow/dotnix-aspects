@@ -174,7 +174,7 @@ nix eval --json .#nixosConfigurations.myHost --apply '
   assert home.programs.direnv-instant.enable;
   assert home.programs.tmux.enable;
   assert home.programs.helix.enable;
-  assert builtins.any (p: (p.pname or p.name) == "hunk") home.home.packages;
+  assert builtins.any (p: (p.pname or p.name) == "tuicr") home.home.packages;
   assert !(builtins.any (p: (p.pname or p.name) == "wl-clipboard") home.home.packages);
   assert home.xdg.userDirs.enable;
   assert home.services.gpg-agent.pinentry.package.pname == "pinentry-curses";

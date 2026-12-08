@@ -114,13 +114,13 @@ let
     developmentAndTerminalShareReviewPopup =
       let
         tmuxConfig = composed.bob.xdg.configFile."tmux/tmux.conf".text;
-        reviewLines = builtins.filter (line: lib.hasInfix ''"hunk" r '' line) (lib.splitString "\n" tmuxConfig);
+        reviewLines = builtins.filter (line: lib.hasInfix ''"tuicr" r '' line) (lib.splitString "\n" tmuxConfig);
       in
       composed.bob.programs.tmux.enable
-      && hasPackage agentPackages.hunk composed.bob
+      && hasPackage agentPackages.tuicr composed.bob
       && lib.hasInfix ''bind -N "TUI popups" o display-menu'' tmuxConfig
       && builtins.length reviewLines == 1
-      && lib.hasInfix (builtins.unsafeDiscardStringContext (lib.getExe agentPackages.hunk)) (builtins.head reviewLines);
+      && lib.hasInfix (builtins.unsafeDiscardStringContext (lib.getExe agentPackages.tuicr)) (builtins.head reviewLines);
     developmentDoesNotSelectAgentTools =
       !(hasPackage agentPackages.skills composed.bob)
       && !(hasPackage agentPackages.tokscale composed.bob)
