@@ -92,6 +92,7 @@ let
     userModule.programs.noctalia.settings.bar.default.end = [ "clock" ];
   };
   noctaliaSettings = niriNoctaliaHome.home.programs.noctalia.settings;
+  noctaliaBinds = niriNoctaliaHome.home.programs.niri.settings.binds;
   ghosttySettings = niriNoctaliaHome.home.programs.ghostty.settings;
   hasCompositorBlur = appId: lib.any
     (rule: rule.background-effect.blur == true && lib.any
@@ -435,13 +436,31 @@ let
         "window-switcher"
         "hold"
       ];
+    noctaliaHasSessionBindings =
+      noctaliaBinds."Mod+X".action.spawn == [ "noctalia" "msg" "panel-toggle" "session" ]
+      && noctaliaBinds."Super+Alt+L".action.spawn == [ "noctalia" "msg" "session" "lock" ];
+    noctaliaHasNotificationAndClipboardBindings =
+      noctaliaBinds."Mod+N".action.spawn == [ "noctalia" "msg" "panel-toggle" "control-center" "notifications" ]
+      && noctaliaBinds."Mod+V".action.spawn == [ "noctalia" "msg" "panel-toggle" "clipboard" ];
+    noctaliaHasManualNightLightBinding =
+      noctaliaBinds."Mod+Alt+N".action.spawn == [ "noctalia" "msg" "nightlight-force-toggle" ];
     noctaliaHasVolumeBinding =
-      niriNoctaliaHome.home.programs.niri.settings.binds.XF86AudioRaiseVolume.action.spawn == [ "noctalia" "msg" "volume-up" ]
-      && niriNoctaliaHome.home.programs.niri.settings.binds.XF86AudioLowerVolume.action.spawn == [ "noctalia" "msg" "volume-down" ]
-      && niriNoctaliaHome.home.programs.niri.settings.binds.XF86AudioMute.action.spawn == [ "noctalia" "msg" "volume-mute" ];
+      noctaliaBinds.XF86AudioRaiseVolume.action.spawn == [ "noctalia" "msg" "volume-up" ]
+      && noctaliaBinds.XF86AudioLowerVolume.action.spawn == [ "noctalia" "msg" "volume-down" ]
+      && noctaliaBinds.XF86AudioMute.action.spawn == [ "noctalia" "msg" "volume-mute" ]
+      && noctaliaBinds.XF86AudioMicMute.action.spawn == [ "noctalia" "msg" "mic-mute" ];
     noctaliaHasBrightnessBinding =
-      niriNoctaliaHome.home.programs.niri.settings.binds.XF86MonBrightnessUp.action.spawn == [ "noctalia" "msg" "brightness-up" ]
-      && niriNoctaliaHome.home.programs.niri.settings.binds.XF86MonBrightnessDown.action.spawn == [ "noctalia" "msg" "brightness-down" ];
+      noctaliaBinds.XF86MonBrightnessUp.action.spawn == [ "noctalia" "msg" "brightness-up" ]
+      && noctaliaBinds.XF86MonBrightnessDown.action.spawn == [ "noctalia" "msg" "brightness-down" ];
+    noctaliaMediaBindingsWorkWhileLocked =
+      lib.all (key: noctaliaBinds.${key}.allow-when-locked) [
+        "XF86AudioRaiseVolume"
+        "XF86AudioLowerVolume"
+        "XF86AudioMute"
+        "XF86AudioMicMute"
+        "XF86MonBrightnessUp"
+        "XF86MonBrightnessDown"
+      ];
     noctaliaHasFloatingRule = builtins.any
       (rule: rule.open-floating == true && builtins.any (match: match.app-id == "dev.noctalia.Noctalia") (rule.matches or [ ]))
       niriNoctaliaHome.home.programs.niri.settings.window-rules;

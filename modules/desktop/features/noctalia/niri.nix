@@ -5,21 +5,33 @@
     {
       config = lib.optionalAttrs (options.programs ? niri && options.programs.niri ? settings) {
         programs.niri.settings =
-          with config.lib.niri.actions;
+          let
+            inherit (config.lib.niri.actions) spawn;
+            lockedMediaBind = command: {
+              allow-when-locked = true;
+              action = spawn "noctalia" "msg" command;
+            };
+          in
           {
             binds = {
               "Mod+Space".action = spawn "noctalia" "msg" "panel-toggle" "launcher";
               "Mod+S".action = spawn "noctalia" "msg" "panel-toggle" "control-center";
+              "Mod+N".action = spawn "noctalia" "msg" "panel-toggle" "control-center" "notifications";
               "Mod+Comma".action = spawn "noctalia" "msg" "settings-toggle";
+              "Mod+X".action = spawn "noctalia" "msg" "panel-toggle" "session";
+              "Mod+V".action = spawn "noctalia" "msg" "panel-toggle" "clipboard";
+              "Mod+Alt+N".action = spawn "noctalia" "msg" "nightlight-force-toggle";
+              "Super+Alt+L".action = spawn "noctalia" "msg" "session" "lock";
               "Alt+Tab" = {
                 repeat = false;
                 action = spawn "noctalia" "msg" "window-switcher" "hold";
               };
-              "XF86AudioRaiseVolume".action = spawn "noctalia" "msg" "volume-up";
-              "XF86AudioLowerVolume".action = spawn "noctalia" "msg" "volume-down";
-              "XF86AudioMute".action = spawn "noctalia" "msg" "volume-mute";
-              "XF86MonBrightnessUp".action = spawn "noctalia" "msg" "brightness-up";
-              "XF86MonBrightnessDown".action = spawn "noctalia" "msg" "brightness-down";
+              "XF86AudioRaiseVolume" = lockedMediaBind "volume-up";
+              "XF86AudioLowerVolume" = lockedMediaBind "volume-down";
+              "XF86AudioMute" = lockedMediaBind "volume-mute";
+              "XF86AudioMicMute" = lockedMediaBind "mic-mute";
+              "XF86MonBrightnessUp" = lockedMediaBind "brightness-up";
+              "XF86MonBrightnessDown" = lockedMediaBind "brightness-down";
             };
 
             # Notification actions and window activation from Noctalia carry an
