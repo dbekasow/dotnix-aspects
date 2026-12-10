@@ -2,9 +2,10 @@
   dotnix.host.podman.nixos = { lib, ... }: {
     virtualisation.podman.enable = true;
 
-    # NixOS otherwise starts both API sockets; the local CLI needs neither.
+    # NixOS otherwise starts both API sockets. Keep the root API off; the
+    # user socket is the rootless API surface
     systemd.sockets.podman.enable = lib.mkDefault false;
-    systemd.user.sockets.podman.enable = lib.mkDefault false;
+    systemd.user.sockets.podman.enable = lib.mkDefault true;
   };
 
   dotnix.account.podman.user = { lib, ... }: {
@@ -18,14 +19,21 @@
   dotnix.home.podman = {
     includes = [ dotnix.account.podman ];
 
-    homeManager = { lib, ... }: {
+    homeManager = { lib, pkgs, ... }: {
       services.podman = {
         enable = true;
         # Home Manager's timer also prunes images, so require explicit opt-in.
         autoUpdate.enable = lib.mkDefault false;
       };
+
+      home.packages = with pkgs; [
+        podman-compose
+        podman-tui
+      ];
     };
 
-    homePersistence.home.persistence."/persist".directories = [ ".local/share/containers/storage" ];
+    homePersistence.home.persistence."/persist".directories = [
+      ".local/share/containers/storage"
+    ];
   };
 }
